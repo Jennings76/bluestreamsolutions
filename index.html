@@ -84,10 +84,12 @@
   .crm-current-title { text-align: center; margin-bottom: 18px; }
   .crm-current-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 720px; margin: 0 auto clamp(32px, 5vw, 48px); }
   .transcript-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; max-width: 1040px; margin: 0 auto clamp(32px, 5vw, 48px); }
+  .transcript-grid > .crm-chip--pocket { grid-column: 2; }
   .crm-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 720px; margin: 0 auto; align-items: start; }
   @media (max-width: 760px) {
     .crm-current-grid { grid-template-columns: 1fr; max-width: 420px; }
     .transcript-grid { grid-template-columns: 1fr; max-width: 460px; }
+    .transcript-grid > .crm-chip--pocket { grid-column: auto; }
     .crm-secondary { grid-template-columns: 1fr; max-width: 420px; gap: 28px; }
   }
 
@@ -156,7 +158,7 @@
   body { background: transparent; }
   .bg-stage { display: none; }
   /* cascade shows through the content bands; white cards stay opaque for legibility */
-  .hero, .stats-ribbon-section, #works, #why, section.product, #team-meetings, #managers, #security, #faq { background: transparent !important; border-top-color: transparent !important; border-bottom-color: transparent !important; }
+  .hero, .stats-ribbon-section, #works, #why, section.product, #team-meetings, #pocket, #managers, #security, #faq { background: transparent !important; border-top-color: transparent !important; border-bottom-color: transparent !important; }
   /* "Who we are" frosted band */
   .bss-intro { padding: clamp(20px, 3vw, 36px) 0 clamp(10px, 2vw, 28px); background: transparent; }
   .hero { padding-top: clamp(40px, 5.5vw, 66px); }
@@ -205,7 +207,9 @@
   #why { padding-bottom: calc(var(--sec-pad) * 0.555) !important; }
   #why + section { padding-bottom: calc(var(--sec-pad) * 0.773) !important; }
   #why + section + section { padding-bottom: calc(var(--sec-pad) * 0.43) !important; }
-  #team-meetings { padding-bottom: calc(var(--sec-pad) * 0.469) !important; }
+  #team-meetings { padding-bottom: calc(var(--sec-pad) * 0.156) !important; }
+  #pocket { padding-top: 0 !important; padding-bottom: calc(var(--sec-pad) * 0.77) !important; }
+  #crm-integrations { padding-top: calc(var(--sec-pad) * 1.04) !important; padding-bottom: calc(var(--sec-pad) * 0.4375) !important; }
   #managers { padding-bottom: calc(var(--sec-pad) * 0.454) !important; }
   #security { padding-bottom: calc(var(--sec-pad) * 0.477) !important; }
 </style>
@@ -232,6 +236,32 @@
   #security > .container > div:first-child > h2 { max-width: 780px; margin-left: auto; margin-right: auto; }
   #security .lede { max-width: 900px; }
   #managers .mgr-cf { margin-top: max(0px, calc(28px - 2vw)); }
+  /* Pocket integration section: centered heading, then one row per mode with an "or" divider (Option O) */
+  .pk-head { text-align: center; }
+  .pk-lockup { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .pk-lockup img:first-child { height: 48px; width: auto; }
+  .pk-lockup span { font-size: 22px; color: var(--muted); line-height: 1; }
+  .pk-lockup img:last-child { height: 30px; width: auto; }
+  #pocket .pk-head h2 { max-width: 22ch; margin-left: auto; margin-right: auto; }
+  #pocket .pk-head .lede { max-width: 900px; margin: 18px auto 0; text-align: center; }
+  .pk-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 64px); align-items: center; margin-top: clamp(48px, 6vw, 72px); }
+  .pk-or-line + .pk-row { margin-top: 0; }
+  .pk-row.rev .pk-vis { order: 2; }
+  .pk-vis { position: relative; width: 100%; max-width: 400px; justify-self: center; }
+  .pk-vis::before { content: ""; position: absolute; inset: 6%; background: radial-gradient(circle, rgba(30,95,230,0.16), transparent 70%); filter: blur(24px); z-index: 0; }
+  .pk-photo { position: relative; z-index: 1; display: block; width: 100%; height: auto; object-fit: cover; border-radius: 24px; box-shadow: 0 22px 50px rgba(16,48,92,0.16); }
+  .pk-kicker { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue); }
+  #pocket .pk-row h3 { margin: 0 0 14px; font-size: clamp(32px, 3.4vw, 42px); }
+  .pk-text { margin: 0; font-size: 16.5px; line-height: 1.65; color: var(--muted); max-width: 48ch; }
+  .pk-or-line { display: flex; align-items: center; gap: 18px; margin: clamp(28px, 4vw, 40px) 0; }
+  .pk-or-line::before, .pk-or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .pk-or { flex: none; width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; background: var(--blue); color: #FFFFFF; border: 4px solid #FFFFFF; font-size: 14px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 6px 14px rgba(30,95,230,0.30); }
+  @media (max-width: 880px) {
+    .pk-row { grid-template-columns: 1fr; gap: 24px; }
+    .pk-row.rev .pk-vis { order: 0; }
+    .pk-vis { max-width: 620px; justify-self: start; }
+    .pk-text { max-width: none; }
+  }
   /* Divider line between the three feature cards and Sales Coach, matching the section dividers */
   #works #coach { margin-top: clamp(40px, 5vw, 64px) !important; padding-top: clamp(40px, 5vw, 64px); position: relative; }
   #works #coach::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; transform: translateX(-50%); height: 1px; background: var(--line-soft); pointer-events: none; }
@@ -678,7 +708,7 @@
       <!-- Meeting-source integrations sub-band: auto-import transcripts (Zoom + Google Meet) -->
       <span class="crm-band-eyebrow">Automatically imports your meeting transcripts</span>
       <p style="text-align:center; max-width:58ch; margin:-16px auto 34px; color:var(--muted); font-family:var(--font-sans); font-size:15px; line-height:1.55;">
-        When your team meets over Microsoft Teams, Google Meet, or Zoom, Blue Mic can be set up to import the transcript automatically.
+        When your team meets over Microsoft Teams, Google Meet, or Zoom, or records in person on the Pocket AI recorder, Blue Mic can be set up to import the transcript automatically.
       </p>
 
       <div class="crm-tier-title crm-current-title">Current Integrations</div>
@@ -716,10 +746,58 @@
               Live
             </span>
           </div>
+          <div class="crm-chip crm-chip--live crm-chip--pocket">
+            <img src="pocket-logo.png" alt="Pocket" class="crm-brand-logo" style="height:78px;width:auto;max-width:180px;display:block;object-fit:contain;padding:18px 0;box-sizing:border-box;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+            <div class="crm-logo" style="display:none;">
+              <span class="crm-wordmark">Pocket</span>
+            </div>
+            <span class="crm-status crm-status--live">
+              <span class="crm-status-dot"></span>
+              Live
+            </span>
+          </div>
       </div>
 
-      <!-- divider between transcript-source and CRM sub-bands -->
-      <div style="margin:clamp(28px,4vw,48px) 0 clamp(32px,5vw,52px); border-top:1px solid var(--line-soft);"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pocket integration -->
+<section id="pocket" class="reveal" style="background: var(--bg); border-top: none;">
+  <div class="container">
+    <div class="pk-head">
+      <span class="pk-lockup" aria-hidden="true"><img src="logo.png?v=3" alt="" /><span>+</span><img src="pocket-logo.png" alt="" /></span><br />
+      <span class="eyebrow">Blue Mic + Pocket</span>
+      <h2>Record on Pocket, <span class="italic">review in Blue Mic.</span></h2>
+      <p class="lede">Pocket is a slim, pocket-sized AI voice recorder that captures in-person meetings, phone calls and conversations wherever your team works, then turns them into transcripts. With the Blue Mic integration, every Pocket recording flows into Blue Mic automatically. There are no uploads, exports or extra steps. Once it&rsquo;s in Blue Mic, the meeting gets the same treatment as every other Blue Mic recording: an AI summary, Sales Coach feedback, CRM-ready notes and visibility for managers. Reps keep using the device they already like, and nothing they record gets lost along the way.</p>
+    </div>
+
+    <div class="pk-row rev">
+      <div class="pk-vis"><img class="pk-photo" src="pocket-on-phone.jpg" alt="A Pocket AI voice recorder snapped onto the back of a phone" width="1542" height="856" style="aspect-ratio: 1542 / 856;" loading="lazy" decoding="async" /></div>
+      <div>
+        <p class="pk-kicker">Phone mode</p>
+        <h3>On the <span class="italic">phone.</span></h3>
+        <p class="pk-text">Snap Pocket onto the back of a phone with MagSafe and flip its slider to phone mode, and it records the call right from the phone.</p>
+      </div>
+    </div>
+
+    <div class="pk-or-line" aria-hidden="true"><span class="pk-or">or</span></div>
+
+    <div class="pk-row">
+      <div class="pk-vis"><img class="pk-photo" src="pocket-device.jpg" alt="A Pocket AI voice recorder" width="672" height="432" style="aspect-ratio: 1542 / 856; object-position: center;" loading="lazy" decoding="async" /></div>
+      <div>
+        <p class="pk-kicker">In-person mode</p>
+        <h3>In the <span class="italic">room.</span></h3>
+        <p class="pk-text">Set Pocket on the table and its two built-in microphones record the whole meeting, from a one-on-one to a conference room. It&rsquo;s also a handy backup to the Blue Mic iPhone and Android app, for example when a rep wants to save their phone&rsquo;s battery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRM integrations -->
+<section id="crm-integrations" class="product reveal" style="border-top: none;">
+  <div class="container">
+    <div class="crm-band" style="margin-top: 0; padding-top: 0; border-top: none;">
 
       <span class="crm-band-eyebrow">Connects with your CRM</span>
 
